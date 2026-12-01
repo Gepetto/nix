@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "force-feedback-mpc";
-  version = "1.0.1";
+  version = "1.0.2";
 
   src = fetchFromGitHub {
     owner = "machines-in-motion";
     repo = "force_feedback_mpc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J1LBENg/AbxR8+TEe1TzQ2rbIx8ojyQPGSeatosYAkU=";
+    hash = "sha256-jIxMXb/ASgnxu5tmnerGlqULey9tqudEAk1zOtAXYj0=";
   };
 
   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
