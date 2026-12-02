@@ -6,6 +6,10 @@ on:
   pull_request:
     branches:
       - main
+permissions:
+  contents: read
+  id-token: write # Required for OIDC
+  actions: read # optional: detect evicted cache entries upfront
 jobs:
   populate-cache:
     name: "${{ matrix.build }} on ${{ matrix.os }}"
@@ -14,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - "ubuntu-24.04"
+          - "ubuntu-26.04"
           # - "macos-15"
         build:
           - "pinocchio"
@@ -24,7 +28,7 @@ jobs:
           - "python"
           - "ros-humble"
           - "ros-jazzy"
-          # - "ros-kilted"
+          - "ros-kilted"
           - "ros-lyrical"
           - "ros-rolling"
           # include:
@@ -42,13 +46,16 @@ jobs:
           #     build: py-aligator
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v32
-      - uses: cachix/cachix-action@v17
+      - uses: NixOS/nix-installer-action@v1
         with:
-          name: gepetto
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-          extraPullNames: ros
-      - run: nix build -L ".#${{ matrix.build }}" --cores 2
+          extra-conf: |
+            extra-substituters = https://nix.laas.fr https://attic.iid.ciirc.cvut.cz/ros
+            extra-trusted-public-keys = ros:JR95vUYsShSqfA1VTYoFt1Nz6uXasm5QrcOsGry9f6Q=
+      - uses: Mic92/hestia@v3
+      - uses: Mic92/niks3-action@v1
+        with:
+          server-url: https://nix.laas.fr
+      - run: nix build -L ".#${{ matrix.build }}" -j 2 --cores 2
   complete:
     needs: populate-cache
     name: "complete ${{ matrix.os }}"
@@ -61,12 +68,15 @@ jobs:
       - uses: jlumbroso/free-disk-space@main
         if: ${{ matrix.os == 'ubuntu' }}
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v32
-      - uses: cachix/cachix-action@v17
+      - uses: NixOS/nix-installer-action@v1
         with:
-          name: gepetto
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-          extraPullNames: ros
+          extra-conf: |
+            extra-substituters = https://nix.laas.fr https://attic.iid.ciirc.cvut.cz/ros
+            extra-trusted-public-keys = ros:JR95vUYsShSqfA1VTYoFt1Nz6uXasm5QrcOsGry9f6Q=
+      - uses: Mic92/hestia@v3
+      - uses: Mic92/niks3-action@v1
+        with:
+          server-url: https://nix.laas.fr
       - run: nix flake check -L
   fallback:
     needs: complete
@@ -81,12 +91,15 @@ jobs:
       - uses: jlumbroso/free-disk-space@main
         if: ${{ matrix.os == 'ubuntu' }}
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v32
-      - uses: cachix/cachix-action@v17
+      - uses: NixOS/nix-installer-action@v1
         with:
-          name: gepetto
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-          extraPullNames: ros
+          extra-conf: |
+            extra-substituters = https://nix.laas.fr https://attic.iid.ciirc.cvut.cz/ros
+            extra-trusted-public-keys = ros:JR95vUYsShSqfA1VTYoFt1Nz6uXasm5QrcOsGry9f6Q=
+      - uses: Mic92/hestia@v3
+      - uses: Mic92/niks3-action@v1
+        with:
+          server-url: https://nix.laas.fr
       - run: nix flake check -L -j 1 --cores 1
   check:
     if: always()
