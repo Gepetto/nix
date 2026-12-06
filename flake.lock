@@ -104,11 +104,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796243371,
-        "narHash": "sha256-Wwb+/ifB5kxHYFUjv51TxRAwAQKVoo6sBq1xJ/CzfK4=",
+        "lastModified": 1796263081,
+        "narHash": "sha256-vCMHv/Mu2NxPxR76CI0E7yY/7Vvbrx7P+8kTsNqKYO0=",
         "owner": "gepetto",
         "repo": "gazebros2nix",
-        "rev": "11d248d793d1b9b6961f08a1f9331e6dd2ad123d",
+        "rev": "4b6108e71bd5719565a5d9a1c498e943ee7bb461",
         "type": "github"
       },
       "original": {
