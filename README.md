@@ -4,7 +4,10 @@ This project is a flake which provide packages and development environment to ge
 
 ## Binary cache
 
-ref. <https://gepetto.cachix.org>
+```
+extra-substituters = https://nix.laas.fr
+extra-trusted-public-keys = nix.laas.fr-1:HVo0c+HTmP/MUqVBXiovoKYK60/GKQXR2KVzu2ZLepc=
+```
 
 ## direnv
 

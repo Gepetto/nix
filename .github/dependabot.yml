@@ -4,3 +4,15 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "nix"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # follow gazebros2nix
+      - dependency-name: "flakoboros"
+      # follow flakoboros
+      - dependency-name: "nix-ros-overlay"
+      # follow nix-ros-overlay
+      - dependency-name: "nixpkgs"
+      - dependency-name: "rosdistro"
