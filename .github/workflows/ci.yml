@@ -28,7 +28,6 @@ jobs:
           - "python"
           - "ros-humble"
           - "ros-jazzy"
-          - "ros-kilted"
           - "ros-lyrical"
           - "ros-rolling"
           # include:

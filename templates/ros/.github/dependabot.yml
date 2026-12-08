@@ -4,3 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+  - package-ecosystem: "nix"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    ignore:
+      # need to follow nix-ros-overlay
+      - dependency-name: "nixpkgs"
+      - dependency-name: "rosdistro"

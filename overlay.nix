@@ -52,14 +52,6 @@ final: prev:
       }
     );
 
-    kilted = prev.rosPackages.kilted.overrideScope (
-      kilted-final: _kilted-prev:
-      final.lib.filesystem.packagesFromDirectoryRecursive {
-        inherit (kilted-final) callPackage;
-        directory = ./ros-pkgs/kilted;
-      }
-    );
-
     lyrical = prev.rosPackages.lyrical.overrideScope (
       lyrical-final: _lyrical-prev:
       final.lib.filesystem.packagesFromDirectoryRecursive {
