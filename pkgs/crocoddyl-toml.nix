@@ -5,7 +5,6 @@
   jrl-cmakemodules,
 
   cmake,
-  pkg-config,
   python3,
 
   crocoddyl,
@@ -30,11 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-lyUj5un6tESUvAluumch2Pyt+40kNlKHf3KqzYcSVGY=";
   };
-
+  outputs = [
+    "out"
+    "dev"
+  ];
   # python3 runs the code generator at build time (standard library only).
   nativeBuildInputs = [
     cmake
-    pkg-config
     python3
   ];
 
@@ -55,14 +56,25 @@ stdenv.mkDerivation (finalAttrs: {
   # Checks the test files against the generated editor schema.
   nativeCheckInputs = [ taplo ];
 
-  cmakeFlags = [ (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck) ];
+  cmakeFlags = [ 
+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic)) 
+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck) 
+  ];
 
   doCheck = true;
 
   strictDeps = true;
   __structuredAttrs = true;
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+        moduleNames = [ "crocoddyl-toml" ]; # TODO: remove when https://github.com/NixOS/nixpkgs/pull/570565 is available
+      };
+    };
+  };
 
   meta = {
     description = "Optimal control problem descriptions in TOML for crocoddyl";
