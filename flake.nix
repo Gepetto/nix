@@ -270,6 +270,7 @@
                   colmpc
                   cppadcodegen
                   crocoddyl
+                  crocoddyl-toml
                   example-adder
                   example-robot-data
                   flex-joints
