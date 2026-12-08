@@ -26,7 +26,6 @@ jobs:
         build:
           - "humble"
           - "jazzy"
-          # - "kilted"
           - "lyrical"
           - "rolling"
     steps:

@@ -222,11 +222,6 @@
                   paths = lib.attrValues (lib.filterAttrs (n: _p: lib.hasPrefix "ros-jazzy-" n) self'.packages);
                 };
 
-                ros-kilted = pkgs.buildEnv {
-                  name = "ros-kilted";
-                  paths = lib.attrValues (lib.filterAttrs (n: _p: lib.hasPrefix "ros-kilted-" n) self'.packages);
-                };
-
                 ros-lyrical = pkgs.buildEnv {
                   name = "ros-lyrical";
                   paths = lib.attrValues (lib.filterAttrs (n: _p: lib.hasPrefix "ros-lyrical-" n) self'.packages);
@@ -379,11 +374,6 @@
                   ros2launch
                   ros-gz-bridge
                   ros-gz-image
-                  ;
-              }
-              // lib.mapAttrs' (n: lib.nameValuePair "ros-kilted-${n}") {
-                inherit (pkgs.rosPackages.kilted)
-                  hpp-rviz
                   ;
               }
               // lib.mapAttrs' (n: lib.nameValuePair "ros-lyrical-${n}") {
