@@ -56,9 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
   # Checks the test files against the generated editor schema.
   nativeCheckInputs = [ taplo ];
 
-  cmakeFlags = [ 
-    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic)) 
-    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck) 
+  cmakeFlags = [
+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
   ];
 
   doCheck = true;
