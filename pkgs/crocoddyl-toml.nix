@@ -71,7 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
     tests = {
       cmake-config = testers.hasCmakeConfigModules {
         package = finalAttrs.finalPackage;
-        moduleNames = [ "crocoddyl-toml" ]; # TODO: remove when https://github.com/NixOS/nixpkgs/pull/570565 is available
       };
     };
   };
