@@ -14,7 +14,7 @@
       { lib, ... }:
       let
         flakeModule = inputs.flake-parts.lib.importApply ./module.nix {
-          inherit (inputs) gazebros2nix;
+          inherit (inputs) flakoboros gazebros2nix;
         };
       in
       {
@@ -323,6 +323,8 @@
                   colmpc
                   crocoddyl
                   cyclonedds-python_10
+                  eigenpy
+                  eigenpy_4
                   example-adder
                   example-parallel-robots
                   example-robot-data
