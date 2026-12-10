@@ -34,6 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
     "out"
     "dev"
   ];
+  # The CMake config finds the schemas relative to itself, and it moves to
+  # dev: the schemas follow (downstream code generation reads them, the
+  # library does not).
+  postInstall = ''
+    moveToOutput share/crocoddyl-toml "''${!outputDev}"
+  '';
   # python3 runs the code generator at build time (standard library only).
   nativeBuildInputs = [
     cmake
