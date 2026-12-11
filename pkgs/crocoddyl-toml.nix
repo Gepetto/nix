@@ -60,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
     (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
+    # absolute: the CMake config, moved to dev, then finds the schemas in out
+    (lib.cmakeFeature "CMAKE_INSTALL_DATADIR" "${placeholder "out"}/share")
   ];
 
   doCheck = true;
