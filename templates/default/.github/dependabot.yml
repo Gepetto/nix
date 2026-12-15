@@ -4,7 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    labels:
+      - "no changelog"
   - package-ecosystem: "nix"
     directory: "/"
     schedule:
       interval: "monthly"
+    labels:
+      - "no changelog"
