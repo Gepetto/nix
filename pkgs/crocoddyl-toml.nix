@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "crocoddyl-toml";
-  version = "0.0.3";
+  version = "0.0.4";
 
   src = fetchFromGitHub {
     owner = "loco-3d";
     repo = "crocoddyl-toml";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LR5UMOTa8MiH1NCDv8pB610O2WR6q5njZlSTht6k7RA=";
+    hash = "sha256-/DJb7Q3dem1VkGvHju4hj/dEw+XuDO8VqHTwzlebyW4=";
   };
   outputs = [
     "out"
@@ -60,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
     (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
+    # absolute: the CMake config, moved to dev, then finds the schemas in out
+    (lib.cmakeFeature "CMAKE_INSTALL_DATADIR" "${placeholder "out"}/share")
   ];
 
   doCheck = true;
