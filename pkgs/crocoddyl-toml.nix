@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "crocoddyl-toml";
-  version = "0.0.4";
+  version = "0.0.5";
 
   src = fetchFromGitHub {
     owner = "loco-3d";
     repo = "crocoddyl-toml";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/DJb7Q3dem1VkGvHju4hj/dEw+XuDO8VqHTwzlebyW4=";
+    hash = "sha256-ZHA08UHKHg1a/NKw4h7+BeSrAL98PR7OrrWKoRKHnxI=";
   };
   outputs = [
     "out"
