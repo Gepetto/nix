@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, tmpOverride, ... }:
 final: prev:
 {
   pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
@@ -7,6 +7,17 @@ final: prev:
       {
         # https://github.com/tensorflow/tensorflow/issues/102890
         tensorflow-bin = null;
+
+        eigenpy_4 = (tmpOverride python-prev.eigenpy "3.14.0").overrideAttrs (prevAttrs: {
+          version = "4.0.0";
+          src = final.fetchFromGitHub {
+            inherit (prevAttrs.src) owner repo tag;
+            hash = "sha256-sD2j+u1nmDAoOT7b1QDaCabmmpIApuj9aIhfjqKc2Kg=";
+          };
+          cmakeFlags = prevAttrs.cmakeFlags ++ [
+            (lib.cmakeBool "GENERATE_PYTHON_STUBS" true)
+          ];
+        });
 
         # https://github.com/NixOS/nixpkgs/pull/556423 merged
         etils = python-prev.etils.overrideAttrs (super: {
