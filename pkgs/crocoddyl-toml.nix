@@ -30,10 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-ZHA08UHKHg1a/NKw4h7+BeSrAL98PR7OrrWKoRKHnxI=";
   };
-  outputs = [
-    "out"
-    "dev"
-  ];
   # python3 runs the code generator at build time (standard library only).
   nativeBuildInputs = [
     cmake
@@ -60,8 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
     (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
-    # absolute: the CMake config, moved to dev, then finds the schemas in out
-    (lib.cmakeFeature "CMAKE_INSTALL_DATADIR" "${placeholder "out"}/share")
   ];
 
   doCheck = true;
